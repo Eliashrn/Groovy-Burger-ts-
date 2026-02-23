@@ -1,7 +1,11 @@
 import Button from "../../../../../../../reusable-ui/Button";
 import SubmitMessage from "./SubmitMessage";
 
-export default function SubmitButton({ isSubmitted }) {
+type SubmitButtonPros = {
+  isSubmitted: boolean;
+};
+
+export default function SubmitButton({ isSubmitted }: SubmitButtonPros) {
   return (
     <>
       <Button
