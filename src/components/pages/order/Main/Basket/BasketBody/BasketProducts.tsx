@@ -38,10 +38,11 @@ export default function BasketProducts() {
       component={BasketProductsStyled}
       className={"transition-group"}
     >
-      <>
-        {basket.map((basketProduct) => {
-          if (!menu) return null;
+      {basket
+        .map((basketProduct) => {
+          if (!menu) return <></>;
           const menuProduct = findObjectById(basketProduct.id, menu);
+          if (!menuProduct) return <></>;
           return (
             <CSSTransition
               appear={true}
@@ -82,8 +83,10 @@ export default function BasketProducts() {
               )}
             </CSSTransition>
           );
+        })
+        .filter((element) => {
+          return element !== null;
         })}
-      </>
     </TransitionGroup>
   );
 }
