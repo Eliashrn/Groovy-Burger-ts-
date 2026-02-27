@@ -1,12 +1,16 @@
 import styled from "styled-components";
 import Logo from "../../reusable-ui/Logo";
 import LoginForm from "./LoginForm";
+import Copyright from "../../reusable-ui/Copyright";
 
 export default function LoginPage() {
   return (
     <LoginPageStyled>
-      <Logo className={"logo-login-page"} />
-      <LoginForm />
+      <div className="container">
+        <Logo className={"logo-login-page"} />
+        <LoginForm />
+      </div>
+      <Copyright />
     </LoginPageStyled>
   );
 }
@@ -17,6 +21,12 @@ const LoginPageStyled = styled.div`
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  position: relative;
+
+  .container {
+    position: relative;
+    right: 350px;
+  }
 
   ::before {
     content: "";
